@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System;
 using System.Diagnostics;
+using System.Linq;
 
 namespace Knight
 {
@@ -97,8 +98,26 @@ namespace Knight
 		/// </summary>
 		private static IValue Prompt(params IValue[] args)
 		{
-			var line = Console.ReadLine();
-			return line == null ? (IValue) new Null() : (IValue)new Text(line);
+			if (Console.In.Peek() == -1)
+			{
+				return (IValue) new Null();
+			}
+
+			var sb = new global::System.Text.StringBuilder();
+			int c;
+			
+			while ((c = Console.In.Read()) != -1 && c != '\n')
+			{
+				// Ignore a `\r` if it's immediately before a `\n`
+				if (c == '\r' && Console.In.Peek() == '\n')
+				{
+					continue;
+				}
+
+				sb.Append((char) c);
+			}
+
+			return (IValue) new Text(sb.ToString());
 		}
 
 		/// <summary>
@@ -338,11 +357,20 @@ namespace Knight
 		/// </summary>
 		private static IValue Get(params IValue[] args)
 		{
-			var str = args[0].ToString();
+			var ran = args[0].Run();
 			var start = (int) args[1].ToLong();
 			var length = (int) args[2].ToLong();
 
-			return new Text(str.Length <= start ? "" : str.Substring(start, length));
+			if (ran is Text)
+			{
+				var str = ran.ToString();
+				return new Text(str.Length <= start ? "" : str.Substring(start, length));
+			}
+			else
+			{
+				var list = ran.ToList();
+				return new List(list[start..(start + length)]);
+			}
 		}
 
 		/// <summary>
@@ -350,12 +378,31 @@ namespace Knight
 		/// </summary>
 		private static IValue Substitute(params IValue[] args)
 		{
-			var str = args[0].ToString();
+			var ran = args[0].Run();
 			var start = (int) args[1].ToLong();
 			var length = (int) args[2].ToLong();
-			var repl = args[3].ToString();
 
-			return new Text(str.Substring(0, start) + repl + str.Substring(start + length));
+
+			if (ran is Text)
+			{
+				var str = ran.ToString();
+				var repl = args[3].ToString();
+				return new Text(str.Substring(0, start) + repl + str.Substring(start + length));
+			}
+			else
+			{
+				IValue[] list = ran.ToList();
+				IValue[] repl = args[3].ToList();
+				// var ret = new IValue[start + repl.Length + (list.Length - (start+length))];
+
+				// TODO: Remove linq
+				IValue[] x = list[0..start].Concat(repl).ToArray();
+				IValue[] y = list[(start+length)..^0];
+				// Array.Copy(list, combined, _eles.Length);
+				// Array.Copy(other, 0, combined, _eles.Length, other.Length);
+
+				return new List(x.Concat(y).ToArray());
+			}
 		}
 
 		// registers all the functions for this class.

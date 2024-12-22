@@ -43,6 +43,7 @@ namespace Knight
 
         public override bool ToBool() => _eles.Length != 0;
         public override long ToLong() => _eles.Length;
+		public override string ToString() => Join("\n");
 
 		public override IValue[] ToList() => _eles;
 
@@ -67,10 +68,22 @@ namespace Knight
             Console.Write(']');
         }
 
-		public int CompareTo(IValue? other)
+		public override int CompareTo(IValue? other)
         {
-            // TODO
-            return 1;
+            IValue[] list = (other ?? new Null()).ToList();
+
+            var min = _eles.Length < list.Length ? _eles.Length : list.Length;
+
+            for (int i = 0; i < min; i++)
+            {
+                var cmp = (_eles[i]).CompareTo(list[i]);
+                if (cmp != 0)
+                {
+                    return cmp;
+                }
+            }
+
+            return _eles.Length - list.Length;
         }
 
         public override IValue Add(IValue rhs)
@@ -96,6 +109,13 @@ namespace Knight
             }
 
             return new List(result);
+        }
+
+        public override IValue Pow(IValue rhs) => new Text(Join(rhs.ToString()));
+
+        public  string Join(string sep)
+        {
+            return string.Join(sep, Array.ConvertAll<IValue, string>(_eles, e => e.ToString()!));
         }
     }
 }

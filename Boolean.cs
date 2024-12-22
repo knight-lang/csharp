@@ -50,6 +50,6 @@ namespace Knight
 		/// Returns <c>-1</c> if <c>this</c> is false and <paramref name="obj"/> is truthy, <c>1</c> if <c>this</c> is
 		/// true and <paramref name="obj"/> is falsey, and <c>0</c> otherwise.
 		/// </returns>
-		public int CompareTo(IValue? obj) => _data.CompareTo(obj?.ToBool());
+		public override int CompareTo(IValue? obj) => _data.CompareTo(obj?.ToBool());
 	}
 }

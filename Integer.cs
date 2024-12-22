@@ -54,7 +54,7 @@ namespace Knight
 		/// <summary>
 		/// Compares the data associated with <c>this</c> wiht the <c>long</c> representation of <paramref name="other"/>.
 		/// </sumary>
-		public int CompareTo(IValue? other) => _data.CompareTo(other?.ToLong());
+		public override int CompareTo(IValue? other) => _data.CompareTo(other?.ToLong());
 
 		/// <summary>
 		/// Returns <c>this</c> added with the <c>long</c> representation of <paramref name="rhs"/>.

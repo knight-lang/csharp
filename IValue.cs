@@ -5,7 +5,7 @@ namespace Knight
 	/// <summary>
 	/// The interface which all values within Knight implement.
 	/// </summary>
-	public interface IValue : IEquatable<IValue>
+	public interface IValue : IEquatable<IValue>, IComparable<IValue>
 	{
 		/// <summary>
 		/// Executes this value.

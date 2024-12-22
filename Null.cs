@@ -53,5 +53,8 @@ namespace Knight
 		public override long ToLong() => 0;
 
 		public override IValue[] ToList() => new IValue[]{};
+
+		public override int CompareTo(IValue? other) => throw new RuntimeException("cannot compare to NULL");
+
 	}
 }

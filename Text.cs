@@ -13,19 +13,22 @@ namespace Knight
 	{
 		internal static Text? Parse(Stream stream)
 		{
-			if (!stream.StartsWith('\'', '\"'))
+			var start = stream.Source;
+
+			if (!(stream.TakeIfStartsWith('\'', '\"') is char quote))
 			{
 				return null;
 			}
 
-			char quote = stream.Take();
-			var start = stream.Source;
+			var data = stream.TakeWhile(c => c != quote) ?? "";
 
-			string data = stream.TakeWhile(c => c != quote) ?? throw new RuntimeException($"unterminated string, starting at {start}");
+	 		// remove trailling quote.
+			if (stream.TakeIfStartsWith(quote) == null)
+			{
+				throw new RuntimeException($"unterminated string, starting at: {start}");
+			}
 
-			stream.Take(); // remove trailling quote.
-
-			return new Text(data ?? "");
+			return new Text(data);
 		}
 
 		/// <inheritdoc/>
@@ -85,9 +88,10 @@ namespace Knight
 		{
 			var list = new IValue[_data.Length];
 
+			// TODO: use Runes
 			for (int i = 0; i < _data.Length; i++)
 			{
-				list[i] = new Text(_data[i]);
+				list[i] = new Text(char.ToString(_data[i]));
 			}
 
 			return list;
@@ -124,6 +128,6 @@ namespace Knight
 		/// <summary>
 		/// Compares <c>this</c> with <paramref name="obj"/> according to the Knight specs. (ie ASCII string comparison.)
 		/// </summary>
-		public int CompareTo(IValue? obj) => string.Compare(_data, obj?.ToString(), StringComparison.Ordinal);
+		public override int CompareTo(IValue? obj) => string.Compare(_data, obj?.ToString(), StringComparison.Ordinal);
 	}
 }

@@ -33,6 +33,8 @@ namespace Knight
 		/// </summary>
 		public bool Equals(IValue? obj) => false;
 
+		public int CompareTo(IValue? obj) => Run().CompareTo(obj);
+
 		/// <summary>
 		/// Takes the result of <c>Run</c>ning <c>this</c> and adds to it the result of <c>Run</c>ing <paramref name="rhs"/>.
 		/// </summary>

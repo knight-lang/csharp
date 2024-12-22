@@ -51,6 +51,8 @@ namespace Knight
 		/// </remarks>
 		public bool Equals(IValue? obj) => obj != null && GetType() == obj.GetType() && _data.Equals(((Literal<T>) obj)._data);
 
+		public abstract int CompareTo(IValue? obj);
+
 		/// <inheritdoc/>
 		public virtual IValue Add(IValue rhs) => throw new NotImplementedException($"Add isn't implemented for {GetType()}");
 

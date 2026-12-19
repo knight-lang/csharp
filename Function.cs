@@ -375,7 +375,7 @@ namespace Knight
 		/// <summary>
 		/// Returns the first argument, with the range [argument 2, argument 2+argument 3) replaced by the fourth argument.
 		/// </summary>
-		private static IValue Substitute(params IValue[] args)
+		private static IValue Set(params IValue[] args)
 		{
 			var ran = args[0].Run();
 			var start = (int) args[1].ToLong();
@@ -447,7 +447,7 @@ namespace Knight
 			Register('I', 3, If);
 			Register('G', 3, Get);
 
-			Register('S', 4, Substitute);
+			Register('S', 4, Set);
 		}
 	}
 }

@@ -22,7 +22,7 @@ namespace Knight
 
 			var data = stream.TakeWhile(c => c != quote) ?? "";
 
-	 		// remove trailling quote.
+			// remove trailling quote.
 			if (stream.TakeIfStartsWith(quote) == null)
 			{
 				throw new RuntimeException($"unterminated string, starting at: {start}");
@@ -38,7 +38,40 @@ namespace Knight
 		public override void Dump()
 		{
 			Console.Write('"');
-			Console.Write(System.Text.Json.JsonEncodedText.Encode(_data).Value);
+
+			// Unfortunately C# doesn't have a `printf %q` equivalent, so we just have to
+			// spell out each variation ourselves.
+			foreach (char c in _data)
+			{
+				switch (c)
+				{
+					case '\n':
+						Console.Write("\\n");
+						break;
+
+					case '\t':
+						Console.Write("\\t");
+						break;
+
+					case '\r':
+						Console.Write("\\r");
+						break;
+
+					case '\f':
+						Console.Write("\\f");
+						break;
+
+					case '\"':
+					case '\\':
+						Console.Write($"\\{c}");
+						break;
+
+					default:
+						Console.Write(c);
+						break;
+				}
+			}
+
 			Console.Write('"');
 		}
 

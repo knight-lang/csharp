@@ -9,8 +9,8 @@ namespace Knight
 	/// <remarks>
 	/// As per the Knight specs, all variables in Knight are global.
 	/// </remarks>
-    public class Variable : NonIdempotent, IValue
-    {
+	public class Variable : NonIdempotent, IValue
+	{
 		private static Dictionary<string, Variable> ENV = new Dictionary<string, Variable>();
 
 		internal static Variable? Parse(Stream stream)
@@ -48,12 +48,12 @@ namespace Knight
 		/// <summary>
 		/// Fetches the value associated with this identifier.
 		/// </summary>
-    	/// <exception cref="RuntimeException">Thrown if the identifier hasn't been assigned to yet.</exception>
+		/// <exception cref="RuntimeException">Thrown if the identifier hasn't been assigned to yet.</exception>
 		public override IValue Run() => _value ?? throw new RuntimeException($"Unknown identifier '{_name}'.");
 
 		/// <summary>
 		/// Associates <paramref name="value"/> with this identifier.
 		/// </summary>
 		public void Assign(IValue value) => _value = value;
-    }
+	}
 }

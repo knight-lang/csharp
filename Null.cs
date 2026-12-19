@@ -8,7 +8,8 @@ namespace Knight
 	/// <remarks>
 	/// This isn't meant to be used outside of Knight, and is only <c>public</c> because it's needed for <c>Literal</c>'s constructor.
 	/// </remarks>
-	public struct _unit : IEquatable<_unit> {
+	public struct _unit : IEquatable<_unit>
+	{
 		public bool Equals(_unit rhs) => true;
 	}
 

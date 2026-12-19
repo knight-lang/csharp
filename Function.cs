@@ -108,13 +108,12 @@ namespace Knight
 			
 			while ((c = Console.In.Read()) != -1 && c != '\n')
 			{
-				// Ignore a `\r` if it's immediately before a `\n`
-				if (c == '\r' && Console.In.Peek() == '\n')
-				{
-					continue;
-				}
-
 				sb.Append((char) c);
+			}
+
+			if (c == '\n' && sb.Length > 0 && sb[^1] == '\r')
+			{
+				sb.Remove(sb.Length - 1, 1);
 			}
 
 			return (IValue) new Text(sb.ToString());

@@ -111,7 +111,7 @@ namespace Knight
 				sb.Append((char) c);
 			}
 
-			if (c == '\n' && sb.Length > 0 && sb[^1] == '\r')
+			if (sb.Length > 0 && sb[^1] == '\r')
 			{
 				sb.Remove(sb.Length - 1, 1);
 			}
